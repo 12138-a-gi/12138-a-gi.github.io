@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Ubuntu服务器进行代理设置 | 技术分享</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Ubuntu系统为22.04版本，代理工具采用v2rayN7，全程采用纯命令行模式部署 软件下载链接：https:&#x2F;&#x2F;2c.allbluedocs01.com&#x2F;tutorials&#x2F;linux&#x2F;v2rayN7&#x2F;#%E5%90%AF%E5%8A%A8%E5%AE%A2%E6%88%B7%E7%AB%AF 在下载目录下输入解压指令： sudo unzip v-linux-amd64.zip -d &#x2F;op">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ubuntu服务器进行代理设置">
+<meta property="og:url" content="https://12138-a-gi.github.io/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/index.html">
+<meta property="og:site_name" content="技术分享">
+<meta property="og:description" content="Ubuntu系统为22.04版本，代理工具采用v2rayN7，全程采用纯命令行模式部署 软件下载链接：https:&#x2F;&#x2F;2c.allbluedocs01.com&#x2F;tutorials&#x2F;linux&#x2F;v2rayN7&#x2F;#%E5%90%AF%E5%8A%A8%E5%AE%A2%E6%88%B7%E7%AB%AF 在下载目录下输入解压指令： sudo unzip v-linux-amd64.zip -d &#x2F;op">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-04T08:39:09.000Z">
+<meta property="article:modified_time" content="2026-02-04T09:02:15.450Z">
+<meta property="article:author" content="jjking">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="技术分享" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">技术分享</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://12138-a-gi.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-Ubuntu服务器进行代理设置" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/" class="article-date">
+  <time class="dt-published" datetime="2026-02-04T08:39:09.000Z" itemprop="datePublished">2026-02-04</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      Ubuntu服务器进行代理设置
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>Ubuntu系统为22.04版本，代理工具采用v2rayN7，全程采用纯命令行模式部署</p>
+<p>软件下载链接：<a target="_blank" rel="noopener" href="https://2c.allbluedocs01.com/tutorials/linux/v2rayN7/#%E5%90%AF%E5%8A%A8%E5%AE%A2%E6%88%B7%E7%AB%AF">https://2c.allbluedocs01.com/tutorials/linux/v2rayN7/#%E5%90%AF%E5%8A%A8%E5%AE%A2%E6%88%B7%E7%AB%AF</a></p>
+<p>在下载目录下输入解压指令：</p>
+<p><code>sudo unzip v-linux-amd64.zip -d /opt/v2rayN7</code></p>
+<p>此时目录所属权为root用户， 切换用户为当前用户，避免后续因权限问题</p>
+<p><code>sudo chown -R zxc1:zxc1 /opt/v2rayN7</code></p>
+<p>可以执行以下命令查看目录权限 ：</p>
+<p><code>ls -ld /opt/v2rayN7</code></p>
+<p>正常输出应该包含 <code>zxc1 zxc1</code>（所有者和所属组），类似这样：</p>
+<p><code>drwxr-xr-x 3 zxc1 zxc1 4096 Jan 25 11:45 /opt/v2rayN7</code></p>
+<p>赋予xray可执行权限：</p>
+<p><code>chmod +x xray</code></p>
+<p>创建文件：</p>
+<p><code>mkdir -p ~/.config/xray</code></p>
+<p>编辑配置文件：</p>
+<p><code>nano ~/.config/xray/config.json</code></p>
+<p>文件内容为：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">  &quot;inbounds&quot;: [&#123;</span><br><span class="line">    &quot;port&quot;: 1080,</span><br><span class="line">    &quot;listen&quot;: &quot;127.0.0.1&quot;,</span><br><span class="line">    &quot;protocol&quot;: &quot;socks&quot;,</span><br><span class="line">    &quot;settings&quot;: &#123;&quot;auth&quot;: &quot;noauth&quot;, &quot;udp&quot;: false&#125;</span><br><span class="line">  &#125;],</span><br><span class="line">  &quot;outbounds&quot;: [&#123;</span><br><span class="line">    &quot;protocol&quot;: &quot;vless&quot;,</span><br><span class="line">    &quot;settings&quot;: &#123;</span><br><span class="line">      &quot;vnext&quot;: [&#123;</span><br><span class="line">        &quot;address&quot;: &quot;xxxxxxxxxxx&quot;,</span><br><span class="line">        &quot;port&quot;: xxxxx,</span><br><span class="line">        &quot;users&quot;: [&#123;</span><br><span class="line">          &quot;id&quot;: &quot;xxxxxxxxxxxx&quot;,</span><br><span class="line">          &quot;flow&quot;: &quot;xxxxxxxx&quot;,</span><br><span class="line">          &quot;encryption&quot;: &quot;none&quot;  </span><br><span class="line">        &#125;]</span><br><span class="line">      &#125;]</span><br><span class="line">    &#125;,</span><br><span class="line">    &quot;streamSettings&quot;: &#123;</span><br><span class="line">      &quot;network&quot;: &quot;tcp&quot;,</span><br><span class="line">      &quot;security&quot;: &quot;reality&quot;,</span><br><span class="line">      &quot;realitySettings&quot;: &#123;</span><br><span class="line">        &quot;serverName&quot;: &quot;xxxxxxxxx&quot;,</span><br><span class="line">        &quot;publicKey&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxx&quot;,</span><br><span class="line">        &quot;shortId&quot;: &quot;xxxxxxx&quot;,</span><br><span class="line">        &quot;allowInsecure&quot;: true</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;]</span><br><span class="line">&#125;```</span><br></pre></td></tr></table></figure>
+
+<p>代码块中的X号所示位置即为需要填入信息的位置，填入信息可在本地v2rayN7软件双击对应节点进行查看，每次代理订阅失效，都需重新获取信息进行更改，更改完后需要重启启动，找到进程杀死，然后开启xray</p>
+<p>前台启动：</p>
+<p><code>./xray run -c ~/.config/xray/config.json</code></p>
+<p>后台启动：</p>
+<p><code>nohup ./xray run -c ~/.config/xray/config.json &gt; xray.log 2&gt;&amp;1 &amp;</code></p>
+<p>杀死进程指令</p>
+<p><code>kill -9 $(pgrep xray) 2&gt;/dev/null</code></p>
+<p>验证启动成功指令</p>
+<p><code>pgrep xray</code></p>
+<p>如果输出进程则为启动成功</p>
+<p>采用export非全局开启代理</p>
+<p>开启代理后，采用以下指令让流量走代理</p>
+<p>当前终端，当前用户开启代理指令（ curl、wget、git、pip 等）:</p>
+<p><code># 配置SOCKS5``代理``（适配xray的1080端口）</code></p>
+<p><code> export ALL_PROXY=socks5://127.0.0.1:1080</code></p>
+<p><code> export all_proxy=socks5://127.0.0.1:1080  # 兼容部分小写参数的工具</code></p>
+<p>关闭指令：</p>
+<p><code>unset ALL_PROXY all_proxy</code></p>
+<p>常用工具开启指令</p>
+<p>git走代理（仅当前终端）：</p>
+<p><code>git config --global http.proxy $ALL_PROXY</code></p>
+<p><code>  git config --global https.proxy $ALL_PROXY</code></p>
+<p>取消git代理：</p>
+<p><code>git config --global --unset http.proxy</code></p>
+<p><code> git config --global --unset https.proxy</code></p>
+<p>但此时，如果使用docker从GitHub拉取镜像的流量还无法走代理，需要做以下配置，以下是全局配置，以后所有docker拉取镜像都会走代理</p>
+<p>由于Docker Daemon（后台服务）不支持直接使用 SOCKS5 代理，于是我们先把 SOCKS5 代理转换成 HTTP 代理（用 privoxy 工具），再让 Docker 用 HTTP 代理拉取镜像</p>
+<p>安装privoxy（SOCKS5 转 HTTP 工具）</p>
+<p><code># 更新软件源+安装privoxy（纯命令行） sudo apt update &amp;&amp; sudo apt install -y privoxy</code></p>
+<p>配置 privoxy（指向 xray 的 SOCKS5 端口）：</p>
+<p><code>sudo nano /etc/privoxy/config</code></p>
+<p>打开文件，在文件最后一行添加下方内容，但是文件内原本内容过多，建议使用vim编辑器，按下G跳转到最后一行</p>
+<p><code>forward-socks5 / 127.0.0.1:1080 .</code></p>
+<p>重新加载配置：</p>
+<p><code>sudo systemctl restart privoxy</code></p>
+<p>再次验证启动状态（仍为active(running)）：</p>
+<p><code>sudo systemctl status privoxy</code></p>
+<p>防止当前用户不在docker组进行添加：</p>
+<p><code>sudo usermod -aG docker zxc1</code></p>
+<p>删除当前终端，重新登录</p>
+<p>给用户配置docker代理（仅当前用户生效，非全局，先登录对应用户）</p>
+<p>1.创建Docker配置目录（用户专属）</p>
+<p><code>mkdir -p ~/.docker</code></p>
+<p>2.写入代理配置（指向privoxy的8118 HTTP代理）</p>
+<p><code>nano ~/.docker/config.json</code></p>
+<p>粘贴以下内容</p>
+<p><code>&#123;   &quot;proxies&quot;: &#123;     &quot;default&quot;: &#123;       &quot;httpProxy&quot;: &quot;http://127.0.0.1:8118&quot;,       &quot;httpsProxy&quot;: &quot;http://127.0.0.1:8118&quot;,       &quot;noProxy&quot;: &quot;localhost,127.0.0.1,192.168.0.0/16,172.17.0.0/16&quot;     &#125;   &#125; &#125;</code></p>
+<p>验证 Docker 代理配置是否生效</p>
+<p><code>docker info | grep -i proxy</code></p>
+<p>正常输出:</p>
+<p>Http Proxy: <a target="_blank" rel="noopener" href="http://127.0.0.1:8118/">http://127.0.0.1:8118</a> Https Proxy: <a target="_blank" rel="noopener" href="http://127.0.0.1:8118/">http://127.0.0.1:8118</a> No Proxy: localhost,127.0.0.1,192.168.0.0&#x2F;16,172.17.0.0&#x2F;16</p>
+<p>同时应确保文件归用户所有</p>
+<p><code># 确保文件归zxc1所有，权限正确 chown zxc1:zxc1 ~/.docker/config.json chmod 600 ~/.docker/config.json  # 仅zxc1可读写，符合安全规范</code></p>
+<p>此时重启docker</p>
+<p><code>sudo systemctl restart docker</code></p>
+<p>同时用 Docker 官方推荐方式配置代理（systemd 环境变量，兼容所有版本）</p>
+<p>1.创建Docker服务的环境变量配置目录（若不存在）</p>
+<p><code>sudo mkdir -p /etc/systemd/system/docker.service.d</code></p>
+<p>2.写入代理配置（指向privoxy的8118 HTTP代理）</p>
+<p><code>sudo tee /etc/systemd/system/docker.service.d/http-proxy.conf &lt;&lt; &#39;EOF&#39; [Service] Environment=&quot;HTTP_PROXY=http://127.0.0.1:8118&quot; Environment=&quot;HTTPS_PROXY=http://127.0.0.1:8118&quot; Environment=&quot;NO_PROXY=localhost,127.0.0.1,192.168.0.0/16,172.17.0.0/16&quot; EOF</code></p>
+<p>加载新配置 + 重启 Docker（让代理生效）</p>
+<p><code># 1. 重新加载systemd配置（识别新增的代理环境变量）</code></p>
+<p><code>sudo systemctl daemon-reload</code></p>
+<p><code># 2. 重启Docker Daemon（加载代理配置）</code></p>
+<p><code>sudo systemctl restart docker</code></p>
+<p><code># 3. 验证Docker启动状态+代理配置</code></p>
+<p><code> sudo systemctl status docker  # 确认active(running)</code></p>
+<p><code>sudo systemctl show --property=Environment docker  # 查看代理是否注入</code></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://12138-a-gi.github.io/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/" data-id="cml7ynexo000000u9dzlw2n7m" data-title="Ubuntu服务器进行代理设置" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/02/04/hello-world/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          Hello World
+        
+      </div>
+    </a>
+  
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/02/">二月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/02/04/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/">Ubuntu服务器进行代理设置</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 jjking<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
