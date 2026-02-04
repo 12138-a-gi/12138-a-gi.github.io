@@ -1,336 +1,169 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  
-  
-  <title>技术分享</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>技术分享</title><meta name="author" content="jjking"><meta name="copyright" content="jjking"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
 <meta property="og:title" content="技术分享">
 <meta property="og:url" content="https://12138-a-gi.github.io/index.html">
 <meta property="og:site_name" content="技术分享">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://12138-a-gi.github.io/img/butterfly-icon.png">
 <meta property="article:author" content="jjking">
 <meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="技术分享" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-  
-<link rel="stylesheet" href="/css/style.css">
+<meta name="twitter:image" content="https://12138-a-gi.github.io/img/butterfly-icon.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "技术分享",
+  "alternateName": [
+    "12138-a-gi.github.io"
+  ],
+  "url": "https://12138-a-gi.github.io/"
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://12138-a-gi.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
 
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
   
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
     
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
-
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
   
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
-
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">技术分享</a>
-      </h1>
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '技术分享',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div class="page" id="body-wrap"><header class="full_page" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">技术分享</span></a></span><div id="menus"></div></nav><div id="site-info"><h1 id="site-title">技术分享</h1></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/" title="Ubuntu服务器进行代理设置">Ubuntu服务器进行代理设置</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-04T08:39:09.000Z" title="发表于 2026-02-04 16:39:09">2026-02-04</time></span></div><div class="content">Ubuntu系统为22.04版本，代理工具采用v2rayN7，全程采用纯命令行模式部署 软件下载链接：https://2c.allbluedocs01.com/tutorials/linux/v2rayN7/#%E5%90%AF%E5%8A%A8%E5%AE%A2%E6%88%B7%E7%AB%AF 在下载目录下输入解压指令： sudo unzip v-linux-amd64.zip -d /opt/v2rayN7 此时目录所属权为root用户， 切换用户为当前用户，避免后续因权限问题 sudo chown -R zxc1:zxc1 /opt/v2rayN7 可以执行以下命令查看目录权限 ： ls -ld /opt/v2rayN7 正常输出应该包含 zxc1 zxc1（所有者和所属组），类似这样： drwxr-xr-x 3 zxc1 zxc1 4096 Jan 25 11:45 /opt/v2rayN7 赋予xray可执行权限： chmod +x xray 创建文件： mkdir -p ~/.config/xray 编辑配置文件： nano ~/.config/xray/conf...</div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">jjking</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">1</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/" title="Ubuntu服务器进行代理设置">Ubuntu服务器进行代理设置</a><time datetime="2026-02-04T08:39:09.000Z" title="发表于 2026-02-04 16:39:09">2026-02-04</time></div></div></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>归档</span>
       
     </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
-      </nav>
-      <nav id="sub-nav">
-        
-        
-          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
-        
-        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://12138-a-gi.github.io"></form>
-      </div>
-    </div>
-  </div>
-</header>
-
-      <div class="outer">
-        <section id="main">
   
-    <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/02/04/hello-world/" class="article-date">
-  <time class="dt-published" datetime="2026-02-04T11:19:28.634Z" itemprop="datePublished">2026-02-04</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/02/04/hello-world/">Hello World</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
+    <ul class="card-archive-list">
       
-        <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
-
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              二月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
       
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://12138-a-gi.github.io/2026/02/04/hello-world/" data-id="cml7ynext000100u96krn04g3" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-Ubuntu服务器进行代理设置" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/" class="article-date">
-  <time class="dt-published" datetime="2026-02-04T08:39:09.000Z" itemprop="datePublished">2026-02-04</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/">Ubuntu服务器进行代理设置</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>Ubuntu系统为22.04版本，代理工具采用v2rayN7，全程采用纯命令行模式部署</p>
-<p>软件下载链接：<a target="_blank" rel="noopener" href="https://2c.allbluedocs01.com/tutorials/linux/v2rayN7/#%E5%90%AF%E5%8A%A8%E5%AE%A2%E6%88%B7%E7%AB%AF">https://2c.allbluedocs01.com/tutorials/linux/v2rayN7/#%E5%90%AF%E5%8A%A8%E5%AE%A2%E6%88%B7%E7%AB%AF</a></p>
-<p>在下载目录下输入解压指令：</p>
-<p><code>sudo unzip v-linux-amd64.zip -d /opt/v2rayN7</code></p>
-<p>此时目录所属权为root用户， 切换用户为当前用户，避免后续因权限问题</p>
-<p><code>sudo chown -R zxc1:zxc1 /opt/v2rayN7</code></p>
-<p>可以执行以下命令查看目录权限 ：</p>
-<p><code>ls -ld /opt/v2rayN7</code></p>
-<p>正常输出应该包含 <code>zxc1 zxc1</code>（所有者和所属组），类似这样：</p>
-<p><code>drwxr-xr-x 3 zxc1 zxc1 4096 Jan 25 11:45 /opt/v2rayN7</code></p>
-<p>赋予xray可执行权限：</p>
-<p><code>chmod +x xray</code></p>
-<p>创建文件：</p>
-<p><code>mkdir -p ~/.config/xray</code></p>
-<p>编辑配置文件：</p>
-<p><code>nano ~/.config/xray/config.json</code></p>
-<p>文件内容为：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">  &quot;inbounds&quot;: [&#123;</span><br><span class="line">    &quot;port&quot;: 1080,</span><br><span class="line">    &quot;listen&quot;: &quot;127.0.0.1&quot;,</span><br><span class="line">    &quot;protocol&quot;: &quot;socks&quot;,</span><br><span class="line">    &quot;settings&quot;: &#123;&quot;auth&quot;: &quot;noauth&quot;, &quot;udp&quot;: false&#125;</span><br><span class="line">  &#125;],</span><br><span class="line">  &quot;outbounds&quot;: [&#123;</span><br><span class="line">    &quot;protocol&quot;: &quot;vless&quot;,</span><br><span class="line">    &quot;settings&quot;: &#123;</span><br><span class="line">      &quot;vnext&quot;: [&#123;</span><br><span class="line">        &quot;address&quot;: &quot;xxxxxxxxxxx&quot;,</span><br><span class="line">        &quot;port&quot;: xxxxx,</span><br><span class="line">        &quot;users&quot;: [&#123;</span><br><span class="line">          &quot;id&quot;: &quot;xxxxxxxxxxxx&quot;,</span><br><span class="line">          &quot;flow&quot;: &quot;xxxxxxxx&quot;,</span><br><span class="line">          &quot;encryption&quot;: &quot;none&quot;  </span><br><span class="line">        &#125;]</span><br><span class="line">      &#125;]</span><br><span class="line">    &#125;,</span><br><span class="line">    &quot;streamSettings&quot;: &#123;</span><br><span class="line">      &quot;network&quot;: &quot;tcp&quot;,</span><br><span class="line">      &quot;security&quot;: &quot;reality&quot;,</span><br><span class="line">      &quot;realitySettings&quot;: &#123;</span><br><span class="line">        &quot;serverName&quot;: &quot;xxxxxxxxx&quot;,</span><br><span class="line">        &quot;publicKey&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxx&quot;,</span><br><span class="line">        &quot;shortId&quot;: &quot;xxxxxxx&quot;,</span><br><span class="line">        &quot;allowInsecure&quot;: true</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;]</span><br><span class="line">&#125;```</span><br></pre></td></tr></table></figure>
-
-<p>代码块中的X号所示位置即为需要填入信息的位置，填入信息可在本地v2rayN7软件双击对应节点进行查看，每次代理订阅失效，都需重新获取信息进行更改，更改完后需要重启启动，找到进程杀死，然后开启xray</p>
-<p>前台启动：</p>
-<p><code>./xray run -c ~/.config/xray/config.json</code></p>
-<p>后台启动：</p>
-<p><code>nohup ./xray run -c ~/.config/xray/config.json &gt; xray.log 2&gt;&amp;1 &amp;</code></p>
-<p>杀死进程指令</p>
-<p><code>kill -9 $(pgrep xray) 2&gt;/dev/null</code></p>
-<p>验证启动成功指令</p>
-<p><code>pgrep xray</code></p>
-<p>如果输出进程则为启动成功</p>
-<p>采用export非全局开启代理</p>
-<p>开启代理后，采用以下指令让流量走代理</p>
-<p>当前终端，当前用户开启代理指令（ curl、wget、git、pip 等）:</p>
-<p><code># 配置SOCKS5``代理``（适配xray的1080端口）</code></p>
-<p><code> export ALL_PROXY=socks5://127.0.0.1:1080</code></p>
-<p><code> export all_proxy=socks5://127.0.0.1:1080  # 兼容部分小写参数的工具</code></p>
-<p>关闭指令：</p>
-<p><code>unset ALL_PROXY all_proxy</code></p>
-<p>常用工具开启指令</p>
-<p>git走代理（仅当前终端）：</p>
-<p><code>git config --global http.proxy $ALL_PROXY</code></p>
-<p><code>  git config --global https.proxy $ALL_PROXY</code></p>
-<p>取消git代理：</p>
-<p><code>git config --global --unset http.proxy</code></p>
-<p><code> git config --global --unset https.proxy</code></p>
-<p>但此时，如果使用docker从GitHub拉取镜像的流量还无法走代理，需要做以下配置，以下是全局配置，以后所有docker拉取镜像都会走代理</p>
-<p>由于Docker Daemon（后台服务）不支持直接使用 SOCKS5 代理，于是我们先把 SOCKS5 代理转换成 HTTP 代理（用 privoxy 工具），再让 Docker 用 HTTP 代理拉取镜像</p>
-<p>安装privoxy（SOCKS5 转 HTTP 工具）</p>
-<p><code># 更新软件源+安装privoxy（纯命令行） sudo apt update &amp;&amp; sudo apt install -y privoxy</code></p>
-<p>配置 privoxy（指向 xray 的 SOCKS5 端口）：</p>
-<p><code>sudo nano /etc/privoxy/config</code></p>
-<p>打开文件，在文件最后一行添加下方内容，但是文件内原本内容过多，建议使用vim编辑器，按下G跳转到最后一行</p>
-<p><code>forward-socks5 / 127.0.0.1:1080 .</code></p>
-<p>重新加载配置：</p>
-<p><code>sudo systemctl restart privoxy</code></p>
-<p>再次验证启动状态（仍为active(running)）：</p>
-<p><code>sudo systemctl status privoxy</code></p>
-<p>防止当前用户不在docker组进行添加：</p>
-<p><code>sudo usermod -aG docker zxc1</code></p>
-<p>删除当前终端，重新登录</p>
-<p>给用户配置docker代理（仅当前用户生效，非全局，先登录对应用户）</p>
-<p>1.创建Docker配置目录（用户专属）</p>
-<p><code>mkdir -p ~/.docker</code></p>
-<p>2.写入代理配置（指向privoxy的8118 HTTP代理）</p>
-<p><code>nano ~/.docker/config.json</code></p>
-<p>粘贴以下内容</p>
-<p><code>&#123;   &quot;proxies&quot;: &#123;     &quot;default&quot;: &#123;       &quot;httpProxy&quot;: &quot;http://127.0.0.1:8118&quot;,       &quot;httpsProxy&quot;: &quot;http://127.0.0.1:8118&quot;,       &quot;noProxy&quot;: &quot;localhost,127.0.0.1,192.168.0.0/16,172.17.0.0/16&quot;     &#125;   &#125; &#125;</code></p>
-<p>验证 Docker 代理配置是否生效</p>
-<p><code>docker info | grep -i proxy</code></p>
-<p>正常输出:</p>
-<p>Http Proxy: <a target="_blank" rel="noopener" href="http://127.0.0.1:8118/">http://127.0.0.1:8118</a> Https Proxy: <a target="_blank" rel="noopener" href="http://127.0.0.1:8118/">http://127.0.0.1:8118</a> No Proxy: localhost,127.0.0.1,192.168.0.0&#x2F;16,172.17.0.0&#x2F;16</p>
-<p>同时应确保文件归用户所有</p>
-<p><code># 确保文件归zxc1所有，权限正确 chown zxc1:zxc1 ~/.docker/config.json chmod 600 ~/.docker/config.json  # 仅zxc1可读写，符合安全规范</code></p>
-<p>此时重启docker</p>
-<p><code>sudo systemctl restart docker</code></p>
-<p>同时用 Docker 官方推荐方式配置代理（systemd 环境变量，兼容所有版本）</p>
-<p>1.创建Docker服务的环境变量配置目录（若不存在）</p>
-<p><code>sudo mkdir -p /etc/systemd/system/docker.service.d</code></p>
-<p>2.写入代理配置（指向privoxy的8118 HTTP代理）</p>
-<p><code>sudo tee /etc/systemd/system/docker.service.d/http-proxy.conf &lt;&lt; &#39;EOF&#39; [Service] Environment=&quot;HTTP_PROXY=http://127.0.0.1:8118&quot; Environment=&quot;HTTPS_PROXY=http://127.0.0.1:8118&quot; Environment=&quot;NO_PROXY=localhost,127.0.0.1,192.168.0.0/16,172.17.0.0/16&quot; EOF</code></p>
-<p>加载新配置 + 重启 Docker（让代理生效）</p>
-<p><code># 1. 重新加载systemd配置（识别新增的代理环境变量）</code></p>
-<p><code>sudo systemctl daemon-reload</code></p>
-<p><code># 2. 重启Docker Daemon（加载代理配置）</code></p>
-<p><code>sudo systemctl restart docker</code></p>
-<p><code># 3. 验证Docker启动状态+代理配置</code></p>
-<p><code> sudo systemctl status docker  # 确认active(running)</code></p>
-<p><code>sudo systemctl show --property=Environment docker  # 查看代理是否注入</code></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://12138-a-gi.github.io/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/" data-id="cml7ynexo000000u9dzlw2n7m" data-title="Ubuntu服务器进行代理设置" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-
-
-</section>
-        
-          <aside id="sidebar">
-  
-    
-
-  
-    
-
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">归档</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/02/">二月 2026</a></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">最新文章</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2026/02/04/hello-world/">Hello World</a>
-          </li>
-        
-          <li>
-            <a href="/2026/02/04/Ubuntu%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE/">Ubuntu服务器进行代理设置</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2026 jjking<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.6.4.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
-</body>
-</html>
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">1</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-02-04T11:51:29.507Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By jjking</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
